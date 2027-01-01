@@ -1,0 +1,41 @@
+name: Build and publish orbita
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Expand initial source snapshot
+        run: |
+          if [ -f orbita-1.zip ]; then
+            for archive in orbita-*.zip; do unzip -oq "$archive"; done
+          fi
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Build site
+        run: |
+          node tests/science.mjs
+          node tests/tour-engine21.mjs
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - id: deploy
+        uses: actions/deploy-pages@v4
