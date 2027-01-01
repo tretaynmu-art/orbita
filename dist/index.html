@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="ru" data-theme="light">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f8f9fc" data-light="#f8f9fc" data-dark="#101010"><link rel="icon" href="./assets/ui/icon.svg" type="image/svg+xml">
+<meta name="description" content="Интерактивный атлас Солнечной системы: от земных облаков до края орбиты Нептуна.">
+<title>Орбита 2.2.3 · Планеты</title>
+<script src="./theme-control.js"></script>
+<link rel="stylesheet" href="./style.css">
+<link rel="stylesheet" href="./view-link.css">
+<link rel="stylesheet" href="./solar-series.css">
+<link rel="stylesheet" href="./light-distance.css">
+<link rel="stylesheet" href="./light-signal.css">
+<link rel="stylesheet" href="./time-steps18.css">
+<link rel="stylesheet" href="./motion19.css">
+<link rel="stylesheet" href="./theme.css">
+<link rel="stylesheet" href="./voyage.css">
+<link rel="stylesheet" href="./tour.css">
+<link rel="stylesheet" href="./light22.css">
+<link rel="stylesheet" href="./matte.css">
+</head>
+<body>
+<svg class="symbols" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg"><defs>
+<symbol id="i-orbit" viewBox="0 0 32 32"><ellipse cx="16" cy="16" rx="14" ry="6.8" transform="rotate(-34 16 16)"/><circle cx="16" cy="16" r="8.7"/><circle cx="26" cy="7.5" r="2" fill="currentColor" stroke="none"/></symbol>
+<symbol id="i-crop" viewBox="0 0 24 24"><path d="M3 8h4l2-3h6l2 3h4v11H3z"/><circle cx="12" cy="13" r="3.3"/></symbol>
+<symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7.5 3v4m9-4v4M3 10h18m-14 4h3m3 0h3m-9 3h3"/></symbol>
+<symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5m0-9v.5"/></symbol>
+<symbol id="i-tune" viewBox="0 0 24 24"><path d="M3 7h6m4 0h8M3 17h12m4 0h2"/><circle cx="11" cy="7" r="2"/><circle cx="17" cy="17" r="2"/></symbol>
+<symbol id="i-sun-theme" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.7"/><path d="M12 2.5v2.1M12 19.4v2.1M2.5 12h2.1m14.8 0h2.1M5.28 5.28l1.48 1.48m10.48 10.48 1.48 1.48M5.28 18.72l1.48-1.48M17.24 6.76l1.48-1.48"/></symbol>
+<symbol id="i-moon" viewBox="0 0 24 24"><path d="M19.8 15.1A8.8 8.8 0 0 1 9 4.2a8.8 8.8 0 1 0 10.8 10.9Z"/></symbol>
+<symbol id="i-system" viewBox="0 0 24 24"><ellipse cx="12" cy="12" rx="10" ry="6" transform="rotate(-28 12 12)"/><circle cx="12" cy="12" r="2" fill="currentColor"/><circle cx="20" cy="7" r="1.8" fill="currentColor"/></symbol>
+<symbol id="i-plus" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></symbol>
+<symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+<symbol id="i-home" viewBox="0 0 24 24"><path d="m3 11 9-7 9 7M6 9v10h12V9"/></symbol>
+<symbol id="i-stop" viewBox="0 0 24 24"><path d="M7 7h10v10H7z"/></symbol>
+<symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4 4 10-10"/></symbol>
+<symbol id="i-panel" viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="15" rx="2.5"/><path d="M9 5v14"/></symbol>
+<symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4.5 4.5"/></symbol>
+<symbol id="i-full" viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></symbol>
+<symbol id="i-id" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="8.5" cy="12" r="2"/><path d="M13 10h5m-5 4h3"/></symbol>
+<symbol id="i-voyage" viewBox="0 0 24 24"><circle cx="4.5" cy="17" r="2"/><circle cx="19.5" cy="7" r="2"/><path d="M7 17c5.8 0 2.5-10 10-10"/></symbol>
+<symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="7"/><path d="M12 2v3m10 7h-3m-7 10v-3M2 12h3"/><circle cx="12" cy="12" r="1" fill="currentColor"/></symbol>
+</defs></svg>
+<div id="shell">
+<header class="top chrome">
+<button id="catalogToggle" class="rail-toggle icon" aria-label="Каталог объектов" aria-expanded="true" aria-controls="catalog" title="Открыть или закрыть каталог"><svg><use href="#i-panel"/></svg></button>
+<a class="brand" href="./" aria-label="Орбита — главная"><svg class="logo" aria-hidden="true"><use href="#i-orbit"/></svg><span>Орбита</span></a>
+<span class="brand-rule" aria-hidden="true"></span><span class="mast">Солнечная система</span>
+<div class="top-actions">
+<button id="clean" class="toolbar" title="Чистый кадр (H)" aria-label="Чистый кадр"><svg><use href="#i-crop"/></svg><span>Чистый кадр</span></button>
+<button id="fullscreenBtn" class="toolbar icon" title="На весь экран" aria-label="На весь экран" aria-pressed="false" hidden><svg><use href="#i-full"/></svg></button>
+<button id="themeToggle" class="toolbar icon" type="button" aria-label="Тёмная тема" aria-pressed="false" title="Включить тёмную тему" disabled><svg aria-hidden="true"><use href="#i-moon"/></svg></button>
+<button id="settingsBtn" class="toolbar icon" title="Настройки" aria-label="Настройки"><svg><use href="#i-tune"/></svg></button>
+<button id="sourcesBtn" class="toolbar icon" title="Источники" aria-label="Источники"><svg><use href="#i-info"/></svg></button>
+</div></header>
+<div id="railSlot"><nav id="catalog" class="catalog chrome" aria-label="Выбор объектов">
+<div class="catalog-head"><div class="overline">Библиотека</div><div class="catalog-title"><h2>Каталог</h2><span class="count" id="objectCount">10</span></div></div>
+<div class="search-wrap"><svg aria-hidden="true"><use href="#i-search"/></svg><input id="catalogSearch" type="search" placeholder="Найти объект" autocomplete="off" spellcheck="false" aria-label="Поиск по каталогу"><kbd aria-hidden="true">/</kbd><button id="searchClear" type="button" class="clear" hidden aria-label="Очистить поиск" title="Очистить поиск"><svg><use href="#i-close"/></svg></button></div>
+<p id="searchHint" class="search-hint" hidden>↑ ↓ выбор <span>·</span> Enter переход</p><div id="bodyList"></div><p id="searchEmpty" hidden>Объект не найден. Попробуйте другое название.</p><span id="searchStatus" class="sr-only" role="status"></span>
+</nav></div>
+<main id="stage" aria-label="Атлас Солнечной системы">
+<div class="scene-head chrome"><div class="mode-tag"><svg aria-hidden="true"><use href="#i-target"/></svg><span id="modeLabel">Планетарный вид</span></div>
+<div class="scale-control"><div class="epoch-strip" id="epochStrip" role="group" aria-label="Управление датой"><button id="epochStepBack" class="epoch-step" type="button" aria-label="На один день назад" title="На один день назад" hidden><span aria-hidden="true">−1</span></button><button id="epochBtn" class="epoch-chip" type="button" aria-haspopup="dialog" aria-controls="epochDialog" aria-expanded="false" title="Положения на выбранную дату"><svg aria-hidden="true"><use href="#i-calendar"/></svg><span id="epochChipText">Дата</span></button><button id="epochStepForward" class="epoch-step" type="button" aria-label="На один день вперёд" title="На один день вперёд" hidden><span aria-hidden="true">+1</span></button><button id="epochPlay" class="epoch-play" type="button" aria-label="Запустить ход времени" title="Запустить ход времени" aria-pressed="false" hidden><svg viewBox="0 0 20 20" aria-hidden="true"><path class="epoch-play-icon" d="M6 3.8 16 10 6 16.2z"/><path class="epoch-pause-icon" d="M5.2 4h3.5v12H5.2zm6.1 0h3.5v12h-3.5z"/></svg></button><span id="epochStepAnnouncement" class="sr-only" role="status" aria-atomic="true"></span></div><span class="scale-caption">Масштаб</span><div class="switch" role="group" aria-label="Режим масштаба"><button id="overview" aria-pressed="true" title="Условные размеры и расстояния">Обзор</button><button id="real" aria-pressed="false" title="Размеры и расстояния в одной шкале">Реальные расстояния</button></div></div></div>
+<div class="viewport">
+<div class="scene-wrap"><canvas id="space" tabindex="0" aria-label="Модель Солнечной системы. Стрелки вращают камеру, плюс и минус меняют приближение."></canvas></div>
+<button id="open22" class="chrome" type="button" popovertarget="light22" hidden><svg aria-hidden="true"><use href="#i-sun-theme"/></svg>Свет</button>
+<section id="light22" popover="auto" aria-label="Свет и атмосфера">
+<header><svg aria-hidden="true"><use href="#i-sun-theme"/></svg><strong>Свет и атмосфера</strong><button popovertarget="light22" popovertargetaction="hide" aria-label="Закрыть панель света"><svg aria-hidden="true"><use href="#i-close"/></svg></button></header>
+<button type="button" id="ride22" hidden>Пролететь над кольцами</button>
+<select aria-label="Освещение" name="mode" aria-describedby="modeHint22"><option value="atlas">Наглядное освещение</option><option value="science">Научное · 1/r²</option></select>
+<p id="modeHint22">В научном режиме дальние планеты темнее. Поднимите экспозицию, чтобы увидеть детали.</p>
+<label>Планеты<input name="ev" type="range" min="-3" max="10" step=".25"><output></output></label>
+<label>Блики<input name="gloss" type="range" min="0" max="180" step="5"><output></output></label>
+<h4>Звёздное небо</h4>
+<label>Звёзды<input name="stars" type="range" min="0" max="200" step="5"><output></output></label>
+<select name="grid" aria-label="Координатная сетка"><option value="off">Без сетки</option><option value="ecliptic">Эклиптическая сетка</option><option value="equatorial">Экваториальная сетка</option></select>
+<label><input name="names" type="checkbox">Звёзды и созвездия</label>
+<label>Разметка<input name="marks" type="range" min="10" max="100" step="5"><output></output></label>
+<h4>Снимки и модели</h4>
+<label><input name="radar" type="checkbox" aria-describedby="radarHint22">Венера · радар Magellan</label>
+<p id="radarHint22">NASA / USGS · Яркость показывает отражение радиоволн. Чёрные полосы — пропуски в данных.</p>
+<label><input name="aurora" type="checkbox">Земля · полярное сияние</label>
+<label><input name="dust" type="checkbox">Марс · пылевая буря</label>
+<label><input name="magnetic" type="checkbox">Солнце · магнитные петли</label>
+<label><input name="animate" type="checkbox">Движение в атмосферах</label>
+<p>Откройте нужное тело. Корона и петли видны при качестве выше «Эконом». Анимация учитывает системные настройки движения.</p>
+<button type="reset">Сбросить настройки света</button>
+</section>
+<button id="voyageBtn" class="chrome" type="button" aria-haspopup="dialog" aria-controls="voyageDialog" aria-expanded="false"><svg aria-hidden="true"><use href="#i-voyage"/></svg><span>Перелёт</span></button>
+<span id="voyageReceipt" class="chrome" aria-hidden="true" hidden></span>
+<div class="view-controls chrome" role="group" aria-label="Камера"><button id="zoomIn" aria-label="Приблизить" title="Приблизить (+)"><svg><use href="#i-plus"/></svg></button><button id="zoomOut" aria-label="Отдалить" title="Отдалить (−)"><svg><use href="#i-minus"/></svg></button><button id="reset" aria-label="Домой, к Земле" title="Домой, к Земле"><svg><use href="#i-home"/></svg></button><button id="stop" aria-label="Остановить перелёт" title="Остановить перелёт (Esc)"><svg><use href="#i-stop"/></svg></button></div>
+<p class="scale-note chrome" id="scaleNote">Размеры и расстояния условны</p></div>
+<section id="hero" class="hero chrome" aria-label="Текущий вид">
+<div class="selected-object"><div class="kicker"><span class="bar"></span><span id="objectType">ПЛАНЕТА · 03 / 08</span></div><h1 id="headline">Земля</h1><p id="subtitle">Средний диаметр: 12 742 км</p></div>
+<div class="hero-actions"><button id="observatoryBtn" class="primary solar-trigger" type="button" aria-haspopup="dialog" aria-controls="observatoryDialog" aria-expanded="false" hidden><svg aria-hidden="true"><use href="#i-target"/></svg><span>Обсерватория</span></button><button class="primary" data-go="moon" id="nextStop"><svg><use href="#i-moon"/></svg><span>К Луне</span></button><button id="system" title="Обзор Солнечной системы"><svg><use href="#i-system"/></svg><span>Вся система</span></button><button id="detailsBtn" aria-haspopup="dialog" aria-expanded="false" aria-controls="detailsDialog"><svg><use href="#i-id"/></svg><span>Паспорт</span></button></div>
+<div id="voyageHud" role="region" aria-label="Управление перелётом" hidden>
+<div class="voyage-copy"><small id="voyageState"></small><div class="voyage-path-row"><strong id="voyageRoute"></strong><span id="voyagePercent" aria-hidden="true">0%</span></div><progress id="voyageProgress" max="100" value="0" aria-label="Ход учебного перелёта"></progress><span id="voyageHint"></span></div>
+<div class="voyage-transport"><button type="button" class="primary" id="voyagePause">Пауза</button><button type="button" id="voyageFinish" title="Сразу перейти к месту назначения">К цели</button><button type="button" id="voyageCancel" title="Отменить перелёт и вернуть исходный вид">Отменить</button></div></div>
+</section>
+<span id="voyageAnnounce" class="sr-only" role="status" aria-atomic="true"></span>
+</main>
+<footer class="bottom chrome"><div class="stage-status"><span class="status-pip"></span><span id="status" role="status">Подготовка атласа…</span><button id="retry" hidden>Повторить загрузку</button></div><span class="educational" id="positionContext">Учебная модель <b>·</b> Положения тел условные</span><span class="version">v2.2.3</span></footer>
+</div><button id="restore" class="restore" hidden>Вернуть интерфейс</button>
+<dialog id="voyageDialog" aria-labelledby="voyageTitle" aria-describedby="voyageDescription">
+<div class="dialog-head"><span class="kicker">КАМЕРА АТЛАСА</span><button class="icon" data-close aria-label="Закрыть выбор маршрута"><svg aria-hidden="true"><use href="#i-close"/></svg></button></div>
+<h2 id="voyageTitle">Куда летим?</h2>
+<div class="tour-mode" role="group" aria-label="Вид маршрута"><button type="button" id="voyageModeSingle" aria-pressed="true" aria-controls="voyageSingle">Один перелёт</button><button type="button" id="voyageModeTour" aria-pressed="false" aria-controls="voyageTour">Экскурсия</button></div>
+<div id="voyageSingle">
+<div class="voyage-preview" aria-hidden="true"><small id="voyageFormat">3D-камера</small><div class="voyage-track"><div><img id="voyageFromImage" width="44" height="44" alt=""><b id="voyageFromName"></b></div><svg viewBox="0 0 118 36" preserveAspectRatio="none"><path d="M3 25 Q55 -12 113 20" stroke-dasharray="3 4"/><path d="m105 12 9 8-11 1"/></svg><div><img id="voyageToImage" width="44" height="44" alt=""><b id="voyageToName"></b></div></div></div>
+<span id="voyagePreviewText" class="sr-only"></span><label for="voyageTarget">Пункт назначения</label><select id="voyageTarget" aria-describedby="voyagePreviewText"></select></div>
+<section id="voyageTour" aria-label="План экскурсии" hidden>
+<label for="tourPreset">Сценарий</label><select id="tourPreset"><option value="highlights">Кольца, Земля и звезда</option><option value="inner">Каменистые миры</option><option value="giants">Миры-гиганты</option><option value="custom">Свой маршрут</option></select>
+<div class="tour-itinerary"><div class="tour-itinerary-head"><span>Кадры маршрута</span><span id="tourCount"></span></div><div class="tour-origin"><span aria-hidden="true">●</span> Старт: <b id="tourOrigin"></b></div>
+<ol id="tourStops" aria-label="Остановки в порядке посещения"></ol><span id="tourEditStatus" class="sr-only" role="status" aria-atomic="true"></span>
+<div class="tour-add"><select id="tourAddTarget" aria-label="Объект для новой остановки"></select><button type="button" id="tourAdd">Добавить</button></div></div>
+<label for="tourDwell">На остановках</label><select id="tourDwell"><option value="auto">Автоматически дальше через 3,5 с</option><option value="manual">Ждать моего нажатия</option></select>
+<p class="voyage-context" id="tourDwellHint"></p></section>
+<p id="voyageDescription"></p><p class="voyage-context" id="voyageDate"></p><p class="voyage-context">Это движение камеры в атласе, не траектория или время полёта космического аппарата.</p>
+<p id="voyageMotion" hidden>Включено уменьшение движения: откроется сразу конечный вид.</p><p id="voyageError" role="status"></p><button id="voyageStart" type="button" class="primary">Начать перелёт</button></dialog>
+<dialog id="catalogDialog" class="catalog-sheet" aria-label="Каталог объектов"><button class="icon close-sheet" data-close aria-label="Закрыть каталог"><svg><use href="#i-close"/></svg></button><div id="catalogMount"></div></dialog>
+<dialog id="detailsDialog" class="drawer" aria-labelledby="bodyName"><div class="dialog-head"><span class="kicker">ПАСПОРТ ОБЪЕКТА</span><button class="icon" data-close aria-label="Закрыть сведения"><svg><use href="#i-close"/></svg></button></div><div class="inspect-identity"><canvas id="inspectPortrait" aria-hidden="true" width="96" height="96"></canvas><div><span id="inspectClass"></span><h2 id="bodyName">Земля</h2></div></div><p id="bodyDesc"></p>
+<dl class="metrics"><div><dt>Средний диаметр</dt><dd id="diameter"></dd></div><div><dt id="distanceLabel">До Солнца</dt><dd id="distance"></dd></div><div><dt>Период орбиты</dt><dd id="period"></dd></div><div><dt>Наклон оси</dt><dd id="tilt"></dd></div></dl>
+<details id="sizeCompare" class="compare-card" open>
+ <summary><span class="compare-caption"><span class="compare-overline">Размеры и расстояние</span><strong>Сравнить объекты</strong></span><span class="compare-chevron" aria-hidden="true">⌄</span></summary>
+ <div class="compare-content">
+  <div class="reference-control"><label for="referenceBody">Второй объект</label><select id="referenceBody"></select></div>
+  <div class="size-instrument">
+   <svg class="compare-diagram" viewBox="0 0 300 88" aria-hidden="true" focusable="false">
+    <defs><radialGradient id="cmpL" cx="30%" cy="24%" r="94%"><stop id="cmpL0"/><stop id="cmpL1" offset=".55"/><stop stop-color="#0e151d" offset="1"/></radialGradient><radialGradient id="cmpR" cx="30%" cy="24%" r="94%"><stop id="cmpR0"/><stop id="cmpR1" offset=".55"/><stop stop-color="#0e151d" offset="1"/></radialGradient></defs>
+    <g class="cmp-grid"><path d="M75 5v76M225 5v76M8 44h284" stroke-dasharray="2 5"/><path d="M10 80h280" /><path d="M15 77v6m15-5v4m15-4v4m15-4v4m15-5v6m15-5v4m15-4v4m15-4v4m15-5v6m15-5v4m15-4v4m15-4v4m15-5v6m15-5v4m15-4v4m15-4v4m15-5v6m15-5v4m15-4v4"/></g>
+    <circle id="compareDiskA" cx="75" cy="44" r="32" fill="url(#cmpL)"/><circle id="compareDiskB" cx="225" cy="44" r="32" fill="url(#cmpR)"/>
+   </svg>
+   <div class="compare-pair"><div><b id="nameA"></b><span id="diamA"></span></div><div><b id="nameB"></b><span id="diamB"></span></div></div>
+  </div>
+  <p class="compare-ratio" id="compareRatio" role="status" aria-live="polite"></p>
+  <p class="compare-note">Диски по среднему диаметру; кольца и расстояния не показаны.</p><div id="compareSources" class="compare-sources" aria-label="Источники размеров обоих объектов"></div>
+  <section id="lightPair" class="light-pair" aria-labelledby="lightTitle">
+   <h3 id="lightTitle">Свет между мирами</h3><p class="light-names" id="lightNames"></p>
+   <p class="light-help" id="lightPrompt">Выберите дату: расстояние между объектами меняется в течение года.</p>
+   <dl class="light-readout" id="lightReadout" aria-live="polite" aria-atomic="true" hidden>
+    <div><dt>Время света в одну сторону</dt><dd id="lightDuration"></dd></div>
+    <div><dt>Между центрами</dt><dd id="lightKm"></dd></div>
+   </dl>
+   <div class="light-controls"><span id="lightWhen" role="status"></span><button class="light-date" type="button" id="lightDateBtn" aria-haspopup="dialog" aria-controls="epochDialog"><svg aria-hidden="true"><use href="#i-calendar"/></svg><span id="lightDateLabel">Выбрать дату</span></button></div>
+   <section id="signalDemo" class="signal-demo" aria-label="Демонстрация пути света" hidden>
+    <h4>Световой импульс</h4>
+    <div class="signal-track" aria-hidden="true"><svg viewBox="0 0 300 44" focusable="false"><line class="signal-line" x1="24" y1="22" x2="276" y2="22"/><line id="signalTrail" x1="24" y1="22" x2="24" y2="22"/><circle id="signalOrigin" cx="24" cy="22" r="10" fill="#6999e1"/><circle id="signalDest" cx="276" cy="22" r="10" fill="#dea47c"/><circle id="signalDot" class="signal-glow" cx="24" cy="22" r="3.6" fill="#f3f7ff"/></svg><div class="signal-labels"><span id="signalFrom"></span><span id="signalTo"></span></div></div>
+    <div class="signal-actions"><button type="button" id="signalPlay">Пустить свет</button><output id="signalClock" aria-label="Условно прошедшее время" aria-live="off">0 с</output></div>
+    <p>Показ в 4 секунды. Расстояние на схеме условно; часы показывают расчётное время.</p><span id="signalStatus" class="sr-only" role="status"></span>
+   </section>
+   <details class="light-method"><summary>Как это рассчитано</summary>
+    <p class="light-help">Берём расстояние между центрами в один момент и делим на скорость света в вакууме: 299 792,458 км/с. Это время для неподвижной пары, а не точная задержка сигнала между движущимися телами. Гравитационные поправки не учтены.</p>
+    <div class="light-links"><a href="https://ssd.jpl.nasa.gov/horizons/manual.html" target="_blank" rel="noopener noreferrer">Координаты: JPL Horizons</a><a href="https://www.bipm.org/en/si-base-units/metre" target="_blank" rel="noopener noreferrer">Скорость света: BIPM</a></div>
+   </details>
+  </section>
+ </div>
+</details>
+<div class="data-section"><h3>Физические свойства</h3><dl class="metrics physics"><div><dt>Масса</dt><dd id="scienceMass"></dd></div><div><dt>Средняя плотность</dt><dd id="scienceDensity"></dd></div><div><dt>Скорость убегания</dt><dd id="scienceEscape"></dd></div></dl><p id="scienceFact"></p><div class="scientific-links" id="scienceLinks"></div></div>
+<ul id="facts"></ul><div class="model-note"><b>О детализации</b><p id="limit"></p><p id="surfaceCredit"></p></div><a id="bodySource" href="https://science.nasa.gov/solar-system/" target="_blank" rel="noopener noreferrer">Факты об объекте · NASA</a></dialog>
+<dialog id="observatoryDialog" class="solar-lab" aria-labelledby="solarHeading">
+ <header class="solar-header"><div><div class="solar-eyebrow"><span aria-hidden="true">◉</span> НАБЛЮДЕНИЯ · NASA / SDO</div><h2 id="solarHeading">Солнечная обсерватория</h2></div><button type="button" class="icon" data-close aria-label="Закрыть обсерваторию" autofocus><svg aria-hidden="true"><use href="#i-close"/></svg></button></header>
+ <div class="solar-body">
+  <div class="solar-instrument"><div class="solar-instrument-head"><span class="solar-eyebrow">Диапазон</span><div id="solarChannels" role="group" aria-label="Длина волны наблюдения"></div></div>
+   <div id="solarLens" class="solar-lens" tabindex="0" role="group" aria-label="Область снимка Солнца" aria-describedby="solarHelp"><div id="solarImageMount"></div><span id="solarImageHint" class="solar-image-hint" role="status">Загружаем снимок…</span></div>
+   <div class="solar-tools"><div class="solar-zoom" role="group" aria-label="Масштаб снимка"><button type="button" id="solarZoomOut" title="Отдалить снимок" aria-label="Отдалить снимок" disabled><svg aria-hidden="true"><use href="#i-minus"/></svg></button><output id="solarZoomValue" aria-live="off" aria-label="Масштаб">1×</output><button type="button" id="solarZoomIn" title="Приблизить снимок" aria-label="Приблизить снимок"><svg aria-hidden="true"><use href="#i-plus"/></svg></button></div><button id="solarReset" type="button" class="solar-reset" disabled><svg aria-hidden="true"><use href="#i-full"/></svg>Весь диск</button></div>
+   <p class="solar-help" id="solarHelp">Приблизьте снимок, затем перетаскивайте его или используйте стрелки. Между УФ-каналами область сохраняется; у другого прибора масштаб сбрасывается.</p>
+   <details id="solarSequence" class="solar-sequence">
+    <summary><span><strong>Корона в движении</strong><small>5 снимков · 40 минут · 171 Å</small></span><span class="solar-seq-chevron" aria-hidden="true">⌄</span></summary>
+    <div class="solar-seq-body">
+     <p>Посмотрите, как меняются яркие дуги. Это ускоренная серия реальных снимков, а не движение в прямом эфире. Область можно приблизить.</p>
+     <div class="solar-seq-controls" role="group" aria-label="Серия кадров короны">
+      <button id="seriesPrev" type="button" aria-label="Предыдущий кадр" title="Предыдущий кадр"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M7 6v12m10-12-8 6 8 6z"/></svg></button>
+      <button id="seriesPlay" type="button"><span id="seriesPlayIcon" aria-hidden="true">▶</span><span id="seriesPlayText">Смотреть</span></button>
+      <button id="seriesNext" type="button" aria-label="Следующий кадр" title="Следующий кадр"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M17 6v12M7 6l8 6-8 6z"/></svg></button>
+     </div>
+     <div class="solar-seq-readout"><span id="seriesPosition">Кадр 1 из 5</span><time id="seriesTime"></time></div>
+     <div id="seriesStrip" class="solar-seq-strip" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+     <div id="seriesMessage" class="solar-seq-message" role="status"></div>
+    </div>
+   </details>
+  </div>
+  <div class="solar-info"><div class="solar-tag">Архивный снимок</div><div id="solarReading" aria-live="polite" aria-atomic="true"><h3 id="solarChannelTitle">Ультрафиолет</h3><span id="solarLine" class="solar-line"></span><p id="solarDescription"></p></div>
+   <div class="solar-meta"><span id="solarTimeLabel" class="solar-eyebrow">Время съёмки</span><time id="solarUTC">—</time><small id="solarClockNote">Дата календаря планет не меняет снимок.</small></div>
+   <p class="solar-caption">Ультрафиолет невидим глазу: цвета УФ-кадров условны. Это снимки с орбиты, а не текстуры трёхмерной модели.</p>
+   <div class="solar-links"><a id="solarOriginal" target="_blank" rel="noopener noreferrer" hidden>Открыть исходный снимок ↗</a><a id="solarInstrumentLink" href="https://sdo.gsfc.nasa.gov/data/channels.php" target="_blank" rel="noopener noreferrer">О каналах AIA ↗</a></div>
+   <small id="solarCredit" class="solar-credit"></small>
+  </div>
+ </div>
+ <details id="solarGuide" class="solar-guide"><summary><span><small>Полевой атлас</small><strong>Один участок в трёх диапазонах</strong></span><span class="solar-guide-chevron" aria-hidden="true">⌄</span></summary>
+  <div class="solar-guide-body"><div><p>На диске 171 Å рамкой выделена область справа внизу. Сравните светлые дуги в каналах 171 и 193 Å с более компактной яркой группой в 304 Å.</p><button id="solarVisit" type="button"><svg aria-hidden="true"><use href="#i-target"/></svg>Рассмотреть эту область</button>
+  <p class="solar-guide-note">10 мая 2024 года. Фрагменты трёх кадров увеличены одинаково. Между первым и последним прошло 2 мин 8 с. Цвета условные. Сравнивайте форму, а не яркость или температуру.</p></div><div id="solarGuideArt"></div></div>
+ </details>
+</dialog>
+<dialog id="settingsDialog" aria-labelledby="settingsHeading"><div class="dialog-head"><span class="kicker">ПАРАМЕТРЫ АТЛАСА</span><button class="icon" data-close aria-label="Закрыть настройки"><svg><use href="#i-close"/></svg></button></div><h2 id="settingsHeading">Настройки</h2><label for="quality">Качество изображения</label><select id="quality"><option value="auto">Авто</option><option value="low">Эконом</option><option value="high">Высокое</option><option value="ultra">Ультра</option></select><p>«Ультра» использует самые подробные доступные карты, плотные сетки Blender и улучшенную фильтрацию. «Авто» повышает чёткость при приближении. На слабом устройстве выберите «Эконом».</p><label for="skyExposure">Экспозиция неба</label><select id="skyExposure" aria-describedby="skyExposureHelp"><option value="atlas">Атлас: звёзды видны</option><option value="solar">По Солнцу: приглушать звёзды</option></select><p id="skyExposureHelp">В режиме «По Солнцу» фон темнеет, когда в кадр входит яркий солнечный диск. Это иллюстрация эффекта выдержки, не точная модель камеры. <a href="https://science.nasa.gov/blogs/earth-matters/2011/09/28/where-are-the-stars/" target="_blank" rel="noopener noreferrer">Почему на снимках не видно звёзд?</a></p><div id="graphicsInfo"></div><h3>Управление</h3><p>Перетаскивайте мышью или одним пальцем, чтобы вращать камеру. Используйте колесо, щипок или кнопки для приближения. Стрелки клавиатуры работают при фокусе на сцене. Esc останавливает перелёт.</p><p>Нажмите /, чтобы найти объект по имени или типу, например «ледяной гигант». Выбор стрелками, переход по Enter. В режиме чистого кадра коснитесь экрана, щёлкните мышью или нажмите H, чтобы вернуть интерфейс.</p><section class="view-link" aria-labelledby="viewLinkTitle"><h3 id="viewLinkTitle">Ссылка на текущий вид</h3><p>Сохраняет объект, режим масштаба, дату и второй объект сравнения. Ракурс камеры не сохраняется. Доступ к приложению не меняется.</p><div class="view-link-row"><input id="viewLinkValue" type="url" readonly aria-label="Ссылка на текущий вид"><button id="copyView" type="button">Копировать</button></div><p id="viewLinkStatus" role="status"></p></section></dialog>
+<dialog id="epochDialog" class="epoch-dialog" aria-labelledby="epochHeading">
+<div class="dialog-head"><span class="kicker">НАВИГАЦИЯ ПО ВРЕМЕНИ</span><button class="icon" data-close aria-label="Закрыть выбор даты"><svg><use href="#i-close"/></svg></button></div>
+<h2 id="epochHeading">Система на дату</h2>
+<p>Выберите день, чтобы расставить Солнце, восемь планет и Луну по данным <a href="https://ssd.jpl.nasa.gov/horizons/" target="_blank" rel="noopener noreferrer">JPL Horizons</a>.</p>
+<div class="epoch-instrument"><div class="epoch-label"><label for="epochDate">Дата снимка положений</label><span>00:00 UTC</span></div>
+<div class="epoch-input-row"><button type="button" id="epochPrev" aria-label="Предыдущий день" title="Предыдущий день">−1</button><input id="epochDate" type="date" required aria-describedby="epochRange epochFeedback"><button type="button" id="epochNext" aria-label="Следующий день" title="Следующий день">+1</button></div>
+<div class="epoch-range-row"><small id="epochRange"></small><button type="button" id="epochToday">Сегодня (UTC)</button></div></div>
+<div class="epoch-speed"><label for="epochStride">Шаг воспроизведения</label><select id="epochStride" aria-describedby="epochStrideHint"><option value="1">1 сутки</option><option value="7" selected>7 суток</option><option value="30">30 суток</option></select><p id="epochStrideHint">Кнопка воспроизведения рядом с датой показывает последовательные положения из таблицы. Ручные кнопки меняют день на одни сутки.</p></div>
+<p class="epoch-explain">«Обзор» сохраняет направления, но сжимает расстояния. «Реальные расстояния» показывает тела в одной шкале. Рисунок поверхности и ориентация тел не воспроизводят наблюдение на эту дату.</p>
+<p id="epochFeedback" class="epoch-feedback" role="status" aria-live="polite"></p>
+<div class="epoch-actions"><button class="primary" type="button" id="applyEpoch">Показать на дату</button><button type="button" id="clearEpoch" hidden>Вернуть схему</button></div>
+</dialog>
+<dialog id="cleanDialog" aria-labelledby="cleanHeading"><div class="dialog-head"><span class="kicker">РЕЖИМ ПРОСМОТРА</span><button class="icon" data-close aria-label="Закрыть"><svg><use href="#i-close"/></svg></button></div><h2 id="cleanHeading">Чистый кадр</h2><p>Интерфейс и подписи исчезнут. Чтобы вернуть их, щёлкните мышью, коснитесь экрана или нажмите H. Текущий ракурс сохранится.</p><button id="cleanConfirm" class="primary">Скрыть интерфейс</button></dialog>
+<dialog id="sourceDialog" aria-labelledby="sourceHeading"><div class="dialog-head"><span class="kicker">ОБ АТЛАСЕ</span><button class="icon" data-close aria-label="Закрыть источники"><svg><use href="#i-close"/></svg></button></div><h2 id="sourceHeading">Данные и источники</h2><h3>Солнечная обсерватория</h3><p>Данные <a href="https://sdo.gsfc.nasa.gov/data/channels.php" target="_blank" rel="noopener noreferrer">NASA Solar Dynamics Observatory</a>: три ультрафиолетовых канала AIA и видимая фотосфера HMI. К каждому архивному снимку приложена ссылка на оригинал. Дата съёмки независима от даты положений планет.</p><p>В режиме «Схема» расположение тел условно. Через «Дата» доступны ежедневные положения центров по <a href="https://ssd.jpl.nasa.gov/horizons/" target="_blank" rel="noopener">JPL Horizons</a> на 00:00 UTC. Это геометрические координаты в эклиптической системе J2000, не вид с поверхности Земли и не данные текущей секунды. В крупном плане дальние планеты загружаются по мере попадания в поле зрения. Подпись «за кадром» указывает направление, а не наблюдаемый диск. Для планет показаны большие полуоси орбит относительно Солнца, для Луны — среднее расстояние до Земли. При выборе даты поле расстояния показывает вычисленное для этой даты значение.</p><h3>Числа</h3><p>Средние радиусы, массы и плотности планет: <a href="https://ssd.jpl.nasa.gov/planets/phys_par.html" target="_blank" rel="noopener">таблица JPL</a>. Для Солнца и Луны первоисточники указаны в их паспортах. В сравнении дисков используется одна линейная шкала.</p><a href="https://science.nasa.gov/solar-system/planet-sizes-and-locations-in-our-solar-system/" target="_blank" rel="noopener">Размеры и расстояния планет · NASA</a><h3>Референсы интерфейса</h3><p>Сравнение тел: <a href="https://www.jpl.nasa.gov/news/explore-the-solar-system-with-nasas-new-and-improved-3d-eyes/" target="_blank" rel="noopener">NASA’s Eyes</a>. Поиск с клавиатуры: <a href="https://stellarium.org/guide/" target="_blank" rel="noopener">Stellarium</a>. Переход от каталога к объекту: <a href="https://github.com/CelestiaProject/Celestia/blob/master/help/CelestiaGuide.html" target="_blank" rel="noopener">Celestia</a>. Карты и их ограничения: <a href="https://www.solarsystemscope.com/textures/" target="_blank" rel="noopener">Solar System Scope</a>. Диаграмма и панели созданы для «Орбиты».</p><h3>Земля и Луна</h3><p><a href="https://science.nasa.gov/earth/earth-observatory/blue-marble-next-generation/" target="_blank" rel="noopener">Blue Marble Next Generation</a>: NASA Earth Observatory / Reto Stöckli, июль 2004 года. Облака: исторический композит MODIS, не прогноз погоды. Атмосфера и отражение океанов приближены.</p><p><a href="https://svs.gsfc.nasa.gov/4720/" target="_blank" rel="noopener">CGI Moon Kit</a>: NASA/GSFC/Arizona State University (LROC), LRO/LOLA и Ernie Wright / NASA SVS. Лунная мозаика и высоты объединяют измерения разных эпох.</p><h3>Обзорные поверхности</h3><p id="textureCredits">Монохромная мозаика Меркурия, цветовая карта Марса и атмосферная карта Юпитера построены по наблюдениям. Полярные области Юпитера дополнены условно; это не наблюдение текущей погоды.</p><ul id="mapCredits"></ul><p>Облачные слои Венеры, Сатурна, Урана и Нептуна и фотосфера Солнца — авторские иллюстрации. Профиль прозрачности основных колец Сатурна в 3D взят из наблюдений Voyager 2; цвет условный. Миниатюры и резервный 2D-вид Сатурна остаются иллюстрациями. Они не показывают сегодняшние штормы, солнечные пятна или отдельные частицы колец.</p><p><a href="https://svs.gsfc.nasa.gov/4851/" target="_blank" rel="noopener">Deep Star Maps 2020</a>: NASA Scientific Visualization Studio / Ernie Wright, по каталогам Gaia DR2, Hipparcos и Tycho-2. Панорама звёзд и Млечного Пути служит далёким неподвижным фоном; проекция и яркость адаптированы. В резервном 2D-виде используется иллюстративный участок. <a href="https://science.nasa.gov/svs/faculae-and-sunspots-at-solar-maximum-and-solar-minimum/" target="_blank" rel="noopener">Пример фотосферы в видимом свете · NASA/SDO</a> — референс синтетического Солнца, не источник карты для выбранного дня. Силуэты маркеров и подписи не отражают физических диаметров.</p></dialog>
+<script type="module" src="./app.js"></script>
+</body></html>

@@ -1,0 +1,114 @@
+/* Matte night instruments. Only the application's chrome changes: scene renderers,
+   planetary diameters/portraits, the SDO images and their channel keys stay native. */
+html[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #080808; --bar: #101010; --rail: #101010; --panel: #181818;
+  --line: #404040; --border: #777777; --fg: #f2f2f2; --muted: #cccccc;
+  --quiet: #aaaaaa; --accent: #e5e5e5; --a-text: #161616; --focus: #fafafa;
+  --well: #111111; --control: #222222; --hover: #303030; --selected: #343434;
+  --edge-on: #949494; --overlay: #141414; --overlay-text: #ededed;
+  accent-color: var(--accent);
+}
+html[data-theme="dark"] :is(.top,.bottom,#railSlot,.catalog-sheet){background:var(--bar)}
+html[data-theme="dark"] .scene-head{background:var(--well);border-color:var(--line)}
+html[data-theme="dark"] .hero{background:#121212;border-color:var(--line)}
+html[data-theme="dark"] :is(.viewport,#stage,.clean-frame #shell){background:var(--bg)}
+html[data-theme="dark"] :is(.hero p,.mode-tag,.reference-control label,.solar-zoom output){color:var(--muted)}
+html[data-theme="dark"] :is(.version,.educational b,.dialog-head .kicker){color:var(--quiet)}
+html[data-theme="dark"] .mode-tag svg{stroke:var(--muted)}
+html[data-theme="dark"] .status-pip{background:var(--accent)}
+html[data-theme="dark"] :is(.count,kbd){background:var(--well);color:var(--muted);border-color:var(--line)}
+html[data-theme="dark"] :is(#bodyList,dialog){scrollbar-color:#717171 transparent}
+html[data-theme="dark"] button{color:var(--fg);background:var(--control);border-color:var(--border)}
+html[data-theme="dark"] button:hover:not(:disabled){background:var(--hover);border-color:var(--edge-on)}
+html[data-theme="dark"] button:active:not(:disabled){background:var(--selected)}
+html[data-theme="dark"] :is(.toolbar,.rail-toggle,.clear,.dialog-head .icon,.close-sheet,.body-button,.epoch-step,.epoch-range-row button,.epoch-play,.view-controls button,.solar-zoom button,.switch button){
+  background:transparent;border-color:transparent;color:var(--muted)
+}
+html[data-theme="dark"] :is(.toolbar,.rail-toggle,.clear,.dialog-head .icon,.close-sheet,.body-button,.epoch-step,.epoch-range-row button,.epoch-play,.view-controls button,.solar-zoom button,.switch button):hover:not(:disabled){
+  background:var(--hover);border-color:transparent;color:var(--fg)
+}
+html[data-theme="dark"] #clean{border-color:var(--line)}
+html[data-theme="dark"] :is(.rail-toggle[aria-expanded=true],.toolbar[aria-pressed=true]){
+  color:var(--fg);background:var(--selected);border-color:var(--border)
+}
+html[data-theme="dark"] .body-button[aria-pressed=true],
+html[data-theme="dark"] .body-button[aria-pressed=true]:hover:not(:disabled){
+  color:var(--fg);background:var(--selected);border-color:var(--border)
+}
+html[data-theme="dark"] .body-button[aria-pressed=true] .ordinal{color:var(--muted)}
+html[data-theme="dark"] .search-wrap{background:var(--well);border-color:var(--border)}
+html[data-theme="dark"] .search-wrap input::placeholder{color:var(--quiet)}
+html[data-theme="dark"] .search-wrap:focus-within{border-color:var(--focus);box-shadow:0 0 0 1px var(--focus)}
+html[data-theme="dark"] .switch{background:var(--well);border-color:var(--line)}
+html[data-theme="dark"] :is(.switch [aria-pressed=true],.epoch-play[aria-pressed=true],.primary:not(.solar-trigger)),
+html[data-theme="dark"] :is(.switch [aria-pressed=true],.epoch-play[aria-pressed=true],.primary:not(.solar-trigger)):hover:not(:disabled){
+  background:var(--accent);color:var(--a-text);border-color:var(--accent)
+}
+html[data-theme="dark"] .hero-actions [aria-pressed=true]:not(.primary){background:var(--selected);color:var(--fg);border-color:var(--edge-on);box-shadow:none}
+html[data-theme="dark"] :is(.view-controls,.scale-note,#voyageBtn,#voyageReceipt,.solar-image-hint){
+  background:var(--overlay);color:var(--overlay-text);border-color:var(--border);box-shadow:none
+}
+html[data-theme="dark"] #voyageBtn:hover{background:var(--hover);border-color:var(--edge-on)}
+html[data-theme="dark"] #voyageBtn svg{color:var(--fg)}
+html[data-theme="dark"] .view-controls button:nth-child(3)::before{background:var(--line)}
+html[data-theme="dark"] dialog{background:var(--panel);border-color:var(--border);box-shadow:0 18px 56px #0008}
+html[data-theme="dark"] dialog::backdrop{background:#000b}
+html[data-theme="dark"] :is(.drawer,.catalog-sheet)::backdrop{background:#0008}
+html[data-theme="dark"] dialog :is(p,li){color:var(--muted)}
+html[data-theme="dark"] :is(dialog select,.reference-control select){
+  color:var(--fg);background-color:var(--well);border-color:var(--border);
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none'%3E%3Cpath d='m3 6 5 5 5-5' stroke='%23d1d1d1' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")
+}
+html[data-theme="dark"] :is(.view-link-row input,#epochDate){color:var(--fg);border-color:var(--border);background:var(--well)}
+html[data-theme="dark"] #epochDate[aria-invalid=true]{border-color:#e4aa93}
+html[data-theme="dark"] :is(#graphicsInfo,.epoch-instrument,.compare-card,.signal-demo,.light-pair,.epoch-strip[data-active=true],.solar-guide,.solar-sequence){
+  background:var(--well);border-color:var(--line)
+}
+html[data-theme="dark"] .model-note{border-color:var(--border)}
+html[data-theme="dark"] .gfx-rows :is(dt,dd){border-color:var(--line)}
+html[data-theme="dark"] .compare-chevron{color:var(--accent);border-color:var(--border)}
+html[data-theme="dark"] :is(.size-instrument,.signal-track,.voyage-preview){
+  background:var(--bg);color:var(--overlay-text);border-color:var(--line)
+}
+html[data-theme="dark"] :is(.compare-pair span,.signal-labels,.voyage-preview small,.epoch-range-row small){color:var(--quiet)}
+html[data-theme="dark"] :is(.compare-card .compare-ratio,.epoch-label label,.epoch-label>span){color:var(--fg)}
+html[data-theme="dark"] .compare-card .compare-note{color:var(--muted)}
+html[data-theme="dark"] :is(.cmp-grid,.signal-line){stroke:var(--border)}
+html[data-theme="dark"] :is(#signalTrail,.voyage-track svg){stroke:var(--accent)}
+html[data-theme="dark"] .signal-glow{filter:none;fill:var(--fg)}
+html[data-theme="dark"] .signal-demo[data-state=complete] #signalDest{stroke:var(--fg)}
+html[data-theme="dark"] .epoch-chip{color:var(--muted);background:var(--well);border-color:var(--border)}
+html[data-theme="dark"] .epoch-chip[data-dated=true]{color:var(--fg);background:var(--selected);border-color:var(--border)}
+html[data-theme="dark"] .epoch-play{border-left-color:var(--line)}
+/* A filled paper tab marks the current tour mode, not a barely tinted outline. */
+html[data-theme="dark"] .tour-mode button{color:var(--muted);background:transparent;border-color:transparent}
+html[data-theme="dark"] .tour-mode button[aria-pressed=true],
+html[data-theme="dark"] .tour-mode button[aria-pressed=true]:hover:not(:disabled){
+  color:var(--a-text);background:var(--accent);border-color:var(--accent);box-shadow:none
+}
+html[data-theme="dark"] .tour-origin span{color:var(--quiet)}
+html[data-theme="dark"] .tour-row button{border-color:var(--border)}
+/* Gold belongs to the archive, not to the app-wide navigation or the 3D sky. */
+html[data-theme="dark"] .hero-actions .solar-trigger,
+html[data-theme="dark"] #seriesPlay{color:#2d220f;background:#ffdc94;border-color:#ffdc94}
+html[data-theme="dark"] .hero-actions .solar-trigger:hover:not(:disabled),
+html[data-theme="dark"] #seriesPlay:hover:not(:disabled){color:#241a09;background:#ffeac1;border-color:#ffeac1}
+html[data-theme="dark"] :is(.solar-header,.solar-header .icon,.solar-tag,.solar-meta,.solar-zoom){background:var(--well);border-color:var(--line)}
+html[data-theme="dark"] .solar-header .solar-eyebrow,
+html[data-theme="dark"] :is(.solar-guide-chevron,.solar-seq-chevron,.solar-tag,.solar-line){color:var(--solar-ink,#f9ce6b)}
+html[data-theme="dark"] #solarChannels button{border-color:var(--border);color:var(--muted);background:var(--control)}
+html[data-theme="dark"] #solarChannels button:hover:not(:disabled){background:var(--hover)}
+html[data-theme="dark"] #solarChannels [aria-pressed=true]{color:var(--channel-ink);background:var(--selected);border-color:var(--channel-ink);box-shadow:inset 0 -2px 0 var(--channel-ink)}
+html[data-theme="dark"] .solar-lens{background:#030303;border-color:var(--line)}
+html[data-theme="dark"] .solar-reset{color:var(--muted);background:var(--control);border-color:var(--border)}
+html[data-theme="dark"] .solar-info{border-color:var(--line)}
+html[data-theme="dark"] .solar-meta{border-left-color:var(--solar-ink)}
+html[data-theme="dark"] .solar-meta time{color:var(--fg)}
+html[data-theme="dark"] :is(.solar-eyebrow,.solar-meta small,.solar-credit,.solar-lab p.solar-help,.solar-info .solar-caption,.solar-guide-body .solar-guide-note,.solar-guide summary small){color:var(--quiet)}
+html[data-theme="dark"] .solar-guide summary:focus-visible{outline-color:var(--focus)}
+@media(max-width:740px){html[data-theme="dark"] #clean{border-color:transparent}}
+@media(forced-colors:active){
+  html[data-theme="dark"] :is(dialog select,.reference-control select){appearance:auto;background-image:none}
+  html[data-theme="dark"] :is(.body-button[aria-pressed=true],.switch [aria-pressed=true],#solarChannels [aria-pressed=true]){outline:2px solid Highlight;outline-offset:-3px}
+}

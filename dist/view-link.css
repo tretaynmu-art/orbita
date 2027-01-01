@@ -1,0 +1,7 @@
+.view-link{border-top:1px solid var(--border,#344055);margin-top:20px;padding-top:16px}
+.view-link h3{margin:0 0 7px}
+.view-link-row{display:flex;gap:8px;align-items:stretch}
+.view-link-row input{min-width:0;flex:1;background:var(--panel,#151c2a);border:1px solid var(--border,#3b475c);color:inherit;border-radius:12px;padding:10px;font:inherit;font-size:13px}
+.view-link-row button{min-height:44px;padding:8px 12px;border-radius:12px;white-space:nowrap}
+#viewLinkStatus{font-size:13px;min-height:1.4em;margin:8px 0 0}
+@media(max-width:390px){.view-link-row{flex-direction:column}.view-link-row input{min-height:44px}}

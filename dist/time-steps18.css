@@ -1,0 +1,10 @@
+/* One compact time instrument. The schematic has no daily controls. */
+.epoch-strip{position:relative;display:inline-flex;align-items:center;min-width:0;gap:0;flex:0 0 auto}
+.epoch-strip[data-active=true]{padding:2px;border:1px solid var(--line);border-radius:13px;background:var(--panel)}
+.epoch-strip[data-active=true] .epoch-chip{border-color:transparent;border-radius:8px;min-height:36px;font-size:.875rem;letter-spacing:.015em;font-variant-numeric:tabular-nums}
+.epoch-step{min-width:38px;min-height:36px;padding:4px 6px;border-color:transparent;border-radius:8px;color:var(--accent);background:transparent;font-size:.875rem;font-variant-numeric:tabular-nums}
+.epoch-step:hover:not(:disabled){background:var(--bar);color:var(--fg)}.epoch-step:disabled{opacity:.42}
+.epoch-strip :focus-visible{z-index:1;outline-offset:-2px}
+@media(min-width:741px) and (max-width:1120px){.scale-control:has(.epoch-strip[data-active=true]) .scale-caption{display:none}.scene-head:has(.epoch-strip[data-active=true]){flex-wrap:wrap}}
+@media(max-width:740px){.scene-head .scale-control{flex-wrap:wrap}.epoch-strip[data-active=true] .epoch-chip{min-height:44px;padding-inline:5px}.epoch-strip[data-active=true] .epoch-chip svg{display:none}.epoch-step{min-width:44px;min-height:44px}.epoch-strip[data-active=true]{padding:1px}}
+@media(pointer:coarse){.epoch-step,.epoch-strip[data-active=true] .epoch-chip{min-height:44px}.epoch-step{min-width:44px}}

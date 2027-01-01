@@ -1,0 +1,76 @@
+#open22:not([hidden]), #light22 {
+  --lc-bg:#111925; --lc-ctrl:#1c2839; --lc-line:#44526a; --lc-fg:#f3f6ff;
+  --lc-sub:#bdc9db; --lc-accent:#ffcf88;
+  background:var(--lc-bg); border:1px solid var(--lc-line); color:var(--lc-fg);
+  font-size:14px; color-scheme:dark;
+}
+html[data-theme=dark] :is(#open22:not([hidden]),#light22) {
+  --lc-bg:#181818; --lc-ctrl:#242424; --lc-line:#505050; --lc-sub:#ccc;
+}
+#open22:not([hidden]) {
+  position:absolute; top:12px; left:14px; z-index:2; display:flex; align-items:center;
+  gap:8px; min-height:44px; padding:0 15px; border-radius:22px; font-weight:600;
+}
+#open22 svg,#light22 svg {width:18px;height:18px;color:var(--lc-accent)}
+#light22 {
+  position:fixed; inset:auto; margin:0; width:min(312px,calc(100vw - 16px));
+  max-height:min(480px,calc(100dvh - 16px)); box-sizing:border-box;
+  padding:0 16px 16px; border-radius:18px; box-shadow:0 15px 44px #0007;
+  overflow:auto; overscroll-behavior:contain; scrollbar-width:thin;
+  scrollbar-color:var(--lc-line) transparent; scroll-padding:68px 0 12px;
+}
+#light22 header,#light22 label {display:flex;align-items:center;gap:8px}
+#light22 header {
+  position:sticky; top:0; z-index:1; min-height:56px; padding:0 6px 0 16px;
+  margin:0 -16px 14px; background:var(--lc-bg); font-size:17px;
+  border-bottom:1px solid var(--lc-line);
+}
+#light22 button,#light22 select {
+  width:100%; min-height:44px; padding:0 10px; cursor:pointer; font:inherit;
+  color:inherit; border:1px solid var(--lc-line); background:var(--lc-ctrl); border-radius:10px;
+}
+#light22 header button {margin-left:auto;width:44px;background:transparent;border:none}
+#light22 button svg {color:var(--lc-fg)}
+#light22 h4 {
+  margin:8px 0 4px; padding-top:14px; border-top:1px solid var(--lc-line);
+  color:var(--lc-accent); font-size:11px; font-weight:650; letter-spacing:.12em; text-transform:uppercase;
+}
+#light22 p {font-size:12px; color:var(--lc-sub); line-height:1.48; margin:7px 0 10px}
+#light22 label {
+  display:grid; grid-template-columns:68px minmax(0,1fr) 64px; min-height:38px;
+  margin:0; color:inherit; font-weight:500; cursor:pointer; line-height:1.35;
+}
+#light22 output {text-align:right;font-size:12px;font-variant-numeric:tabular-nums;color:var(--lc-accent)}
+#light22 input {accent-color:var(--lc-accent);margin:0;cursor:pointer}
+#light22 input[type=range] {width:100%;min-width:0;height:32px}
+#light22 label:has([type=checkbox]) {display:flex;justify-content:space-between}
+#light22 input[type=checkbox] {
+  order:1; flex:none; appearance:none; border:1px solid #8791a0;
+  width:34px; height:20px; padding:3px; border-radius:14px; background:var(--lc-ctrl);
+}
+#light22 input[type=checkbox]::before {content:""; display:block; width:12px; height:12px; background:var(--lc-sub);border-radius:50%}
+#light22 input:checked {background:var(--lc-accent);border-color:transparent}
+#light22 input:checked::before {background:#24190e;transform:translateX(14px)}
+#light22 select[name=grid] {margin:4px 0}
+#light22 #ride22 {margin-bottom:10px;color:var(--lc-accent);border-color:currentColor}
+#ride22[hidden],#open22[hidden] {display:none!important}
+#open22:not([hidden]):hover,#light22 :is(button,select):hover {border-color:var(--lc-accent);background:var(--lc-ctrl)}
+#light22 :is(input,button,select):focus-visible,#open22:focus-visible {outline:2px solid var(--lc-accent);outline-offset:2px}
+@media (prefers-reduced-motion:no-preference) {
+  #light22:popover-open {animation:light-open22 .17s ease-out}
+  #light22 input[type=checkbox]::before {transition:transform .14s ease}
+  @keyframes light-open22 {from {opacity:0;transform:translateY(-5px)}}
+}
+@media (max-width:740px) {
+  #open22:not([hidden]) {top:8px;left:8px}
+  #light22 {left:8px!important;width:min(360px,calc(100vw - 16px))}
+}
+@media (max-width:740px),(pointer:coarse) {
+  #light22 label,#light22 input[type=range] {min-height:44px}
+  #light22 select {font-size:16px}
+}
+@media (max-height:660px) {#light22 {top:8px!important}}
+@media (forced-colors:active) {
+  #light22 input[type=checkbox] {appearance:auto}
+  #light22 input[type=checkbox]::before {display:none}
+}

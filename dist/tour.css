@@ -1,0 +1,31 @@
+/* A route is a sequence of editable film frames, not a second destination list. */
+#voyageDialog.tour-wide{width:min(480px,calc(100vw - 24px))}
+#voyageSingle[hidden],#voyageTour[hidden],#voyageFinish[hidden]{display:none}
+.tour-mode{display:flex;gap:3px;padding:3px;margin:-2px 0 14px;border:1px solid var(--line);border-radius:14px;background:var(--bg)}
+.tour-mode button{flex:1;min-width:0;min-height:40px;padding:4px 8px;border:1px solid transparent;border-radius:10px;background:transparent;color:var(--muted);font-size:.87rem;font-weight:600}
+#voyageDialog .tour-mode button[aria-pressed=true]{border-color:var(--accent);background:var(--accent);color:var(--a-text);box-shadow:none}
+.tour-mode button:focus-visible,#voyageTour :is(select,button):focus-visible{outline:2px solid var(--focus);outline-offset:1px}
+#voyageTour select{width:100%;min-width:0;min-height:42px}
+#voyageTour label{font-size:.84rem;font-weight:650}
+.tour-itinerary{margin:12px 0 10px;padding:12px;border:1px solid var(--line);border-radius:15px;background:var(--bg)}
+.tour-itinerary-head,.tour-origin{display:flex;align-items:center;gap:6px;line-height:1.35}
+.tour-itinerary-head{justify-content:space-between;font-size:.86rem;font-weight:650}
+#tourCount{color:var(--muted);font-size:.73rem;font-weight:500;white-space:nowrap}
+.tour-origin{margin:8px 0;color:var(--muted);font-size:.78rem}.tour-origin span{margin:0 2px;color:var(--accent);font-size:.7rem}.tour-origin b{color:var(--fg);font-weight:550}
+#tourStops{padding:0;margin:0;list-style:none;display:grid;gap:5px}
+.tour-row{display:grid;grid-template-columns:24px minmax(0,1fr) repeat(3,34px);align-items:center;gap:4px}
+.tour-marker{position:relative;display:grid;align-items:center;justify-items:center}
+.tour-marker small{position:absolute;right:-1px;bottom:-2px;min-width:12px;padding:0 2px;background:var(--panel);color:var(--fg);border:1px solid var(--line);border-radius:8px;font:650 9px/12px var(--ui);text-align:center}
+.tour-row select,.tour-add select{margin-top:0}
+.tour-row img{display:block;width:24px;height:24px;object-fit:contain}
+.tour-row button{min-width:0;min-height:38px;padding:0;border:1px solid var(--line);background:var(--panel);color:var(--muted);border-radius:9px;font:600 1rem/1 var(--ui)}
+.tour-row button:disabled,#tourAdd:disabled{opacity:.42;cursor:default}
+.tour-add{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px;border-top:1px solid var(--line);margin-top:9px;padding-top:9px}
+#tourAdd{padding:0 12px;min-height:42px}
+#tourDwellHint:empty{display:none}
+#voyageHud[data-held=true] .voyage-transport{grid-template-columns:1fr 1fr}
+#voyageDialog .tour-mode button:focus-visible{outline-offset:1px}
+@media(min-width:400px){.tour-row{grid-template-columns:30px minmax(0,1fr) repeat(3,40px);gap:5px}.tour-row img{width:30px;height:30px}}
+@media(pointer:coarse){.tour-row button,.tour-mode button,#voyageTour select,#tourAdd{min-height:44px}}
+@media(max-width:345px){.tour-row{grid-template-columns:minmax(0,1fr) repeat(3,30px)}.tour-marker{display:none}.tour-itinerary{padding:8px}.tour-add{gap:4px}}
+@media(forced-colors:active){.tour-mode button[aria-pressed=true]{border-color:Highlight}.tour-row button:disabled{color:GrayText}}

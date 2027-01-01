@@ -1,0 +1,34 @@
+/* One express playback control within the existing time instrument; no ambient loops. */
+.epoch-play{min-width:38px;min-height:36px;border:0;border-left:1px solid var(--line);border-radius:0 8px 8px 0;padding:5px 8px;background:transparent;color:var(--accent)}
+.epoch-play svg{width:16px;height:16px;fill:currentColor;stroke:none}
+.epoch-play .epoch-pause-icon,.epoch-play[aria-pressed=true] .epoch-play-icon{display:none}
+.epoch-play[aria-pressed=true] .epoch-pause-icon{display:block}
+.epoch-play[aria-pressed=true]{background:var(--accent);color:var(--a-text)}
+.epoch-play[aria-disabled=true]{opacity:.5;cursor:default}
+.epoch-speed{display:grid;grid-template-columns:1fr minmax(105px,32%);gap:4px 14px;align-items:center;margin:14px 0}
+.epoch-speed label{font-size:.875rem}
+.epoch-speed select{margin:0;min-height:40px}
+.epoch-speed p{grid-column:1/-1;color:var(--muted);font-size:.825rem;line-height:1.45;margin:3px 0 0}
+@media(pointer:coarse),(max-width:740px){.epoch-play,.epoch-speed select{min-width:44px;min-height:44px}}
+@media(prefers-reduced-motion:no-preference){
+ .body-button[aria-pressed=true] .planet-dot{animation:orb19-arrive .32s cubic-bezier(.15,.83,.3,1)}
+ .body-button[aria-pressed=true]::before{transform-origin:center;animation:orb19-mark .24s ease-out}
+ dialog[open]{animation:orb19-panel .19s cubic-bezier(.2,.8,.25,1)}
+ dialog[open]::backdrop{animation:orb19-veil .16s ease-out}
+ .hero-actions button,.view-controls button,.epoch-play{transition:background .16s,color .16s,border-color .16s,transform .15s}
+ .hero-actions button:active,.view-controls button:active,.epoch-play:active:not([aria-disabled=true]){transform:scale(.965)}
+ .compare-card[open] .compare-content,.solar-guide[open] .solar-guide-body,.solar-sequence[open] .solar-seq-body{animation:orb19-reveal .18s ease-out}
+ @keyframes orb19-arrive{from{transform:translateX(-2px) scale(.91)}70%{transform:translateX(0) scale(1.035)}to{transform:none}}
+ @keyframes orb19-mark{from{transform:scaleY(.28)}to{transform:scaleY(1)}}
+ @keyframes orb19-panel{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:none}}
+ @keyframes orb19-reveal{from{opacity:0;transform:translateY(-3px)}to{opacity:1;transform:none}}
+ @keyframes orb19-veil{from{opacity:0}to{opacity:1}}
+}
+
+@media (hover:hover) and (prefers-reduced-motion:no-preference){
+ .body-button{transition:background-color .18s,border-color .18s}
+ .body-button .planet-dot{transition:scale .22s ease-out}
+ .body-button:is(:hover,:focus-visible) .planet-dot{scale:1.13}
+ .view-controls button:hover svg{scale:1.12}
+ .view-controls svg{transition:scale .17s}
+}

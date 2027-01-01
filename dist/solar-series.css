@@ -1,0 +1,23 @@
+/* SDO playback transport, deliberately scoped to the existing observation panel. */
+.solar-sequence{margin-top:.65rem;background:var(--panel,#18232d);border:1px solid var(--line,#394858);border-radius:1rem}
+.solar-sequence>summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:.65rem;padding:.65rem .85rem;min-height:44px;cursor:pointer}
+.solar-sequence>summary::-webkit-details-marker{display:none}
+.solar-sequence>summary:focus-visible{outline:2px solid var(--accent,#ade4e9);outline-offset:2px;border-radius:inherit}
+.solar-sequence summary strong,.solar-sequence summary small{display:block}
+.solar-sequence summary strong{font-size:.97rem;line-height:1.28;color:var(--fg,#edf2f8)}
+.solar-sequence summary small,.solar-seq-readout,.solar-seq-message{font-size:.81rem;line-height:1.5;color:var(--muted,#bbc7d2);font-variant-numeric:tabular-nums}
+.solar-sequence summary small{margin-top:.12rem}
+.solar-seq-chevron{font-size:1.2rem;color:var(--solar-ink,#f9ce6b)}
+.solar-sequence[open] .solar-seq-chevron{transform:rotate(180deg)}
+.solar-seq-body{padding:0 .85rem .8rem}
+.solar-seq-body p{margin:0 0 .55rem;font-size:.875rem;line-height:1.5;color:var(--muted,#bbc7d2)}
+.solar-seq-controls{display:flex;gap:.4rem;align-items:center}
+.solar-seq-controls button{min-width:44px;min-height:44px;border-radius:.72rem}
+.solar-seq-controls svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+#seriesPlay{flex:1;background:var(--solar-ink,#f9ce6b);color:#281c04;font-size:.875rem;border-color:transparent}
+#seriesPlay:focus-visible{outline-offset:2px}
+.solar-seq-readout{display:flex;justify-content:space-between;gap:.4rem;flex-wrap:wrap;margin-top:.62rem}
+.solar-seq-strip{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:.25rem;margin-top:.35rem}
+.solar-seq-strip i{height:.24rem;border-radius:100px;background:var(--line,#394858)}
+.solar-seq-strip i.current{background:var(--solar-ink,#f9ce6b)}
+.solar-seq-message:not(:empty){margin-top:.4rem}

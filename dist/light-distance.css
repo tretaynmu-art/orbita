@@ -1,0 +1,18 @@
+/* One compact laboratory readout in the existing passport, no new navigation. */
+.light-pair {margin-top:1rem;padding:clamp(.75rem,2.4vw,1.05rem);border:1px solid var(--line);border-radius:1rem;background:var(--panel,#121b25);text-align:left}
+.light-pair h3 {margin:0;font-size:1.04rem;line-height:1.28;letter-spacing:-.015em}
+.light-pair p.light-names {margin:.3rem 0 .7rem;color:var(--muted);font-size:.875rem;line-height:1.45}
+.light-pair .light-readout {margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,8.6rem),1fr));gap:.5rem .85rem}
+.light-pair .light-readout dt {font-size:.82rem;color:var(--muted);line-height:1.4}
+.light-pair .light-readout dd {margin:.2rem 0 0;font-weight:650;line-height:1.35;font-size:1.04rem;font-variant-numeric:tabular-nums}
+.light-pair #lightDuration {color:var(--accent)}
+.light-pair .light-controls {display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.45rem .75rem;margin:.75rem 0 0}
+.light-pair .light-controls [role=status] {color:var(--muted);font-size:.83rem;line-height:1.45;font-variant-numeric:tabular-nums}
+.light-pair .light-date {min-height:44px;padding:.4rem .8rem;gap:.4rem;border-radius:.72rem;font-size:.875rem;line-height:1.25}
+.light-date svg {width:1em;height:1em}
+.light-pair p.light-help {font-size:.875rem;line-height:1.5;margin:.4rem 0;color:var(--muted)}
+.light-pair .light-method {margin:.6rem 0 0}
+.light-pair .light-method>summary {display:list-item;list-style:revert;min-height:0;padding:.4rem .15rem;font-size:.85rem;font-weight:550;line-height:1.4;color:var(--muted)}
+.light-pair .light-method>summary::-webkit-details-marker {display:inline}
+.light-pair .light-links {display:flex;flex-wrap:wrap;gap:.4rem .85rem;font-size:.83rem;margin-top:.4rem}
+.light-pair [hidden] {display:none!important}
