@@ -1,10 +1,15 @@
 # Orbita · Solar System explorer
 
+**[Open the live demo ↗](https://tretaynmu-art.github.io/orbita/)** · [Portfolio](https://tretaynmu-art.github.io/)
+
+[![Explore Earth in Orbita](https://tretaynmu-art.github.io/orbita.gif)](https://tretaynmu-art.github.io/orbita/)
+
+
 <p align="center"><img width="23%" alt="Earth" src="earth-poster.jpg"> <img width="23%" alt="Mars" src="mars-poster.jpg"> <img width="23%" alt="Jupiter" src="jupiter-poster.jpg"> <img width="23%" alt="Neptune" src="neptune-poster.jpg"> </p>
 
 Pick a date, compare planets and build a guided flight across the Solar System. The Russian-language interface runs in a browser. Planet portraits above come from the app.
 
-**Try it locally** · Version 2.2.4
+**Try it locally** · Web build
 
 1. Download this repository with **Code → Download ZIP** and unpack it.
 2. Extract all four numbered ZIP files into the same directory. Each contains a different part of the site.
