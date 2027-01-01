@@ -12,10 +12,10 @@ jobs:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
-      - name: Expand initial source snapshot
+      - name: Restore only missing files from release archives
         run: |
           if [ -f orbita-1.zip ]; then
-            for archive in orbita-*.zip; do unzip -oq "$archive"; done
+            for archive in orbita-*.zip; do unzip -nq "$archive"; done
           fi
       - uses: actions/setup-node@v4
         with:
